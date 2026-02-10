@@ -22,9 +22,10 @@ BoundsLike = Union[
 
 
 def _parse_bounds(obj: BoundsLike) -> BoundingBox:
+    """ Takes a BoundsLike object, runs validation and convert it to a bounding box."""
     if isinstance(obj, BaseGeometry):
         return BoundingBox.from_geometry(obj)
-    if isinstance(obj, Mapping):
+    if isinstance(obj, Mapping) or isinstance(obj, dict):
         return BoundingBox.from_geojson(obj)
     if isinstance(obj, (list, tuple)) and len(obj) == 4:
         return BoundingBox(obj[0], obj[1], obj[2], obj[3])
